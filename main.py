@@ -16,7 +16,9 @@ Why copy instead of regenerate? The picture is the entry; regenerating it
 inside the sandbox would need an image model the sandbox does not have,
 and would produce a different picture than the one this commit holds.
 Determinism matters here: the same commit must always hand in the same
-picture.
+picture. (The picture is deterministic in another sense too: the same
+asset bytes are copied on every run, so two runs hand in byte-identical
+output.)
 
 Only the Python standard library is used. The program never changes the
 permissions of the /output directory itself (it is not ours to chmod);
